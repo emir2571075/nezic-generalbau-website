@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ───────────────── Design Tokens ───────────────── */
+@theme {
+  --color-ink: #17181a;          /* Anthrazit, fast schwarz */
+  --color-graphite: #232427;     /* Anthrazit */
+  --color-slate: #34363a;
+  --color-concrete: #8b8a86;     /* Betongrau */
+  --color-concrete-light: #c8c5bf;
+  --color-paper: #eeebe5;        /* gebrochenes Weiß */
+  --color-paper-dim: #e3dfd8;
+  --color-signal: #e0561f;       /* dezentes Orange */
+  --color-signal-dark: #b8441a;
+
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-arch: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ───────────────── Basis ───────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5rem;
+    background: var(--color-ink);
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 100;
+    font-feature-settings: "ss01", "tnum" 0;
+  }
+
+  ::selection { background: var(--color-signal); color: var(--color-paper); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ───────────────── Typografie ───────────────── */
+@layer components {
+  .display {
+    font-variation-settings: "wdth" 112;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+  .display-condensed {
+    font-variation-settings: "wdth" 78;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.45rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  /* Architektonisches Raster als Hintergrund */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+  }
+
+  /* Schraffur für Platzhalter (wie in technischen Zeichnungen) */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, currentColor 14%, transparent) 0 1px,
+      transparent 1px 10px
+    );
+  }
+
+  /* Link mit gezeichneter Unterstreichung */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease-arch);
+  }
+  .link-line:hover, .link-line:focus-visible {
+    background-size: 100% 1px;
+    background-position: 0% 100%;
+  }
+
+  /* Formularfelder: Linien statt Boxen */
+  .field-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 0;
+    padding: 0.85rem 0 0.7rem;
+    font-size: 1.0625rem;
+    color: inherit;
+    transition: border-color 0.3s ease;
+    appearance: none;
+  }
+  .field-input::placeholder { color: color-mix(in srgb, currentColor 38%, transparent); }
+  .field-input:hover { border-bottom-color: color-mix(in srgb, currentColor 60%, transparent); }
+  .field-input:focus { outline: none; border-bottom-color: var(--color-signal); }
+  .field-input[aria-invalid="true"] { border-bottom-color: var(--color-signal); }
+  select.field-input {
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 10px) 1.35rem, calc(100% - 5px) 1.35rem;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 1.5rem;
+    cursor: pointer;
+  }
+  select.field-input option { color: var(--color-ink); background: var(--color-paper); }
+  textarea.field-input { resize: vertical; min-height: 8rem; line-height: 1.5; }
+  input[type="month"].field-input::-webkit-calendar-picker-indicator { filter: var(--picker-filter, none); cursor: pointer; }
+}
+
+/* Preloader: bei wiederholtem Besuch / ohne JavaScript sofort ausblenden */
+html.intro-skip [data-preloader] { display: none !important; }
+
+/* Horizontal-Scroller: Scrollbar verstecken */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+
+/* Checkbox */
+.check:checked {
+  background-color: var(--color-signal);
+  border-color: var(--color-signal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-size: 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Rechtstexte */
+.legal h2 { font-size: 1.35rem; font-weight: 620; letter-spacing: -0.015em; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); }
+.legal h3 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.legal p, .legal li { line-height: 1.7; color: color-mix(in srgb, var(--color-ink) 78%, transparent); }
+.legal p + p { margin-top: 0.9rem; }
+.legal ul { list-style: none; margin: 0.75rem 0; }
+.legal ul li { padding-left: 1.25rem; position: relative; }
+.legal ul li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; background: var(--color-signal); }
+.legal a { text-decoration: underline; text-underline-offset: 4px; }
+.legal a:hover { color: var(--color-signal); }
+.legal .ph { background: color-mix(in srgb, var(--color-signal) 12%, transparent); padding: 0 0.25em; }
