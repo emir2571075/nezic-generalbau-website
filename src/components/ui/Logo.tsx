@@ -7,6 +7,9 @@ import { cn } from "@/lib/cn";
  * Der Name kommt aus src/content/site.ts.
  */
 export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+  // Erster Teil des Namens groß (z. B. „Nezic“), der Rest klein darunter
+  const [first, ...others] = site.name.split(" ");
+  const rest = others.join(" ");
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>
       <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" aria-hidden>
@@ -16,10 +19,13 @@ export function Logo({ className, compact = false }: { className?: string; compa
       </svg>
       <span className="flex flex-col leading-none">
         <span className="text-[1.05rem] font-[680] uppercase tracking-[-0.01em] [font-variation-settings:'wdth'_115]">
-          {site.name}
+          {first}
         </span>
         {!compact && (
-          <span className="label mt-1 !text-[0.58rem] opacity-60">{site.legalForm} · Generalunternehmung</span>
+          <span className="label mt-1 !text-[0.58rem] opacity-60">
+            {rest ? `${rest} ` : ""}
+            {site.legalForm}
+          </span>
         )}
       </span>
     </span>

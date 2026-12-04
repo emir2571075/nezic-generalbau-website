@@ -49,7 +49,9 @@ export function Footer() {
           <div className="md:col-span-3">
             <h2 className="label mb-5 text-paper/40">Unternehmen</h2>
             <address className="not-italic leading-relaxed text-paper/80">
-              {site.legalName}
+              {site.name}
+              <br />
+              {site.legalForm}
               <br />
               Geschäftsführer: {site.ceo}
               <br />

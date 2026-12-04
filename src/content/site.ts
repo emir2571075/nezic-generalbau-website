@@ -8,9 +8,9 @@
  */
 
 /** Firmenname ohne Rechtsform – z. B. "Muster Bau" */
-const NAME = "Nezic Generalbau";
+const NAME = "Nezic Generalbauunternehmen";
 /** Nach Eintragung ins Handelsregister "i. G." entfernen */
-const LEGAL_FORM = "GmbH i. G.";
+const LEGAL_FORM = "GmbH\u00A0i.\u00A0G.";
 
 export const site = {
   name: NAME,

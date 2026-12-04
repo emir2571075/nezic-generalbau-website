@@ -1,4 +1,4 @@
-# Website – Nezic Generalbau GmbH i. G.
+# Website – Nezic Generalbauunternehmen GmbH i. G.
 
 Unternehmenswebsite für einen Generalunternehmer. Gebaut mit Next.js, React, TypeScript, Tailwind CSS und GSAP.
 
