@@ -17,7 +17,7 @@ export const site = {
   legalForm: LEGAL_FORM,
   legalName: `${NAME} ${LEGAL_FORM}`,
 
-  ceo: "Haris Nezic",
+  ceo: "Emir Nezic",
 
   address: {
     street: "Zimmerstraße 21",
@@ -26,17 +26,18 @@ export const site = {
     country: "Deutschland",
   },
 
-  phone: "[Telefonnummer]",
+  phone: "0163 2056205",
   /** Telefonnummer im internationalen Format für den Link, z. B. "+4930123456" */
-  phoneHref: "",
-  email: "[E-Mail-Adresse]",
-  emailHref: "",
+  phoneHref: "+491632056205",
+  email: "harisnezic1@gmail.com",
+  emailHref: "harisnezic1@gmail.com",
 
   register: {
-    court: "[Registergericht]",
-    number: "[HRB-Nummer – nach Eintragung]",
+    court: "Amtsgericht Wuppertal",
+    number: "wird nach Eintragung ergänzt",
   },
-  vatId: "[USt-IdNr.]",
+  /** Leer lassen, solange keine USt-IdNr. vorhanden ist – dann wird der Abschnitt ausgeblendet */
+  vatId: "",
 
   /** Kurzbeschreibung für Suchmaschinen */
   description:

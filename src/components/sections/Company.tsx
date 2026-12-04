@@ -193,21 +193,22 @@ export function Company() {
         {/* Geschäftsführung */}
         <div className="mt-28 grid grid-cols-1 gap-10 md:mt-40 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4 md:col-start-2">
-            {/* PLATZHALTER: Originalfoto von Haris Nezic hier einsetzen (siehe README) */}
+            {/* Hier später das Originalfoto des Geschäftsführers einsetzen (siehe README) – bis dahin Initialen */}
             <div
               data-fade
               className="hatch relative flex aspect-[4/5] w-full flex-col items-center justify-center border border-ink/25 text-ink"
               role="img"
-              aria-label={`Platzhalter für ein Foto von ${site.ceo}`}
+              aria-label={`Initialen von ${site.ceo}`}
             >
               <span aria-hidden className="absolute left-1/2 top-0 h-full w-px bg-ink/15" />
               <span aria-hidden className="absolute left-0 top-1/2 h-px w-full bg-ink/15" />
               <span aria-hidden className="absolute -left-px -top-px h-5 w-5 border-l-2 border-t-2 border-signal" />
               <span aria-hidden className="absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-signal" />
-              <span className="label relative bg-paper px-3 py-2 text-center text-ink/60">
-                Platzhalter
-                <br />
-                Originalfoto folgt
+              <span className="display relative bg-paper px-5 py-3 text-[clamp(3rem,7vw,6rem)] text-ink/80" aria-hidden>
+                {site.ceo
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")}
               </span>
             </div>
           </div>
@@ -219,9 +220,6 @@ export function Company() {
             <p data-fade className="lead mt-10 max-w-xl text-ink/80">
               Als Geschäftsführer ist {site.ceo} Ihr direkter Ansprechpartner für neue Bauvorhaben – von der ersten Abstimmung bis zur Übergabe.
             </p>
-            <blockquote data-fade className="mt-8 max-w-xl border-l-2 border-signal pl-6 text-ink/45">
-              <p className="italic">[Platzhalter: persönliches Statement von {site.ceo} – wird vom Unternehmen ergänzt]</p>
-            </blockquote>
           </div>
         </div>
       </div>

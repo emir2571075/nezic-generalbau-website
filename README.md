@@ -11,10 +11,10 @@ Fast alles wird an **einer einzigen Stelle** geändert: in der Datei `src/conten
 
 | Was | Wo ändern |
 |---|---|
-| Telefon, E-Mail, Registergericht, HRB-Nr., USt-IdNr. | `src/content/site.ts` |
+| Registergericht, HRB-Nr., USt-IdNr. | `src/content/site.ts` |
 | „i. G." entfernen (nach Eintragung ins Handelsregister) | `src/content/site.ts` → `LEGAL_FORM` |
-| Foto von Haris Nezic | `src/components/sections/Company.tsx` (Abschnitt „Geschäftsführung", siehe Kommentar) |
-| Persönliches Statement von Haris Nezic | `src/components/sections/Company.tsx` |
+| Foto des Geschäftsführers (Emir Nezic) | `src/components/sections/Company.tsx` (Abschnitt „Geschäftsführung", siehe Kommentar) |
+| Persönliches Statement des Geschäftsführers | `src/components/sections/Company.tsx` |
 | **Leistungen bestätigen** (sind nur Vorschläge) | `src/content/services.ts` |
 | Vorteile für Nachunternehmer bestätigen | `src/components/sections/Partner.tsx` → `offers` |
 | Hosting-Anbieter, E-Mail-Anbieter, Stand | `src/app/datenschutz/page.tsx` |

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { LegalPage, DraftNotice } from "@/components/layout/LegalPage";
+import { LegalPage } from "@/components/layout/LegalPage";
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -11,9 +11,6 @@ export const metadata: Metadata = {
 export default function ImpressumPage() {
   return (
     <LegalPage title="Impressum" label="§ 5 DDG">
-      <DraftNotice>
-        Markierte Angaben sind Platzhalter und müssen vor der Veröffentlichung ergänzt werden. Bitte lassen Sie das Impressum rechtlich prüfen.
-      </DraftNotice>
 
       <h2 style={{ marginTop: 0, borderTop: 0, paddingTop: 0 }}>Angaben gemäß § 5 DDG</h2>
       <p>
@@ -31,24 +28,26 @@ export default function ImpressumPage() {
 
       <h3>Kontakt</h3>
       <p>
-        Telefon: <span className="ph">{site.phone}</span>
+        Telefon: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
         <br />
-        E-Mail: <span className="ph">{site.email}</span>
+        E-Mail: <a href={`mailto:${site.emailHref}`}>{site.email}</a>
       </p>
 
       <h3>Registereintrag</h3>
       <p>
         Die Gesellschaft befindet sich in Gründung (i. G.).
         <br />
-        Registergericht: <span className="ph">{site.register.court}</span>
+        Registergericht: {site.register.court}
         <br />
-        Registernummer: <span className="ph">{site.register.number}</span>
+        Registernummer: {site.register.number}
       </p>
 
-      <h3>Umsatzsteuer-ID</h3>
-      <p>
-        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <span className="ph">{site.vatId}</span>
-      </p>
+      {site.vatId && (
+        <>
+          <h3>Umsatzsteuer-ID</h3>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {site.vatId}</p>
+        </>
+      )}
 
       <h3>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</h3>
       <p>

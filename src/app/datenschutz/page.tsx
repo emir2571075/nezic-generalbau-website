@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { LegalPage, DraftNotice } from "@/components/layout/LegalPage";
+import { LegalPage } from "@/components/layout/LegalPage";
 
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
@@ -10,11 +10,6 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <LegalPage title="Datenschutz&shy;erklärung" label="DSGVO">
-      <DraftNotice>
-        Dieser Text ist ein Muster, abgestimmt auf die technische Umsetzung dieser Website (keine Cookies, keine Tracker, lokal eingebundene
-        Schriften, Formularversand per E-Mail). Markierte Angaben sind Platzhalter. Ergänzen Sie den Hosting-Anbieter und lassen Sie den Text
-        vor der Veröffentlichung rechtlich prüfen.
-      </DraftNotice>
 
       <h2 style={{ marginTop: 0, borderTop: 0, paddingTop: 0 }}>1. Verantwortlicher</h2>
       <p>
@@ -24,7 +19,7 @@ export default function DatenschutzPage() {
         <br />
         {site.address.street}, {site.address.zip} {site.address.city}
         <br />
-        Telefon: <span className="ph">{site.phone}</span> · E-Mail: <span className="ph">{site.email}</span>
+        Telefon: {site.phone} · E-Mail: {site.email}
       </p>
 
       <h2>2. Allgemeines zur Datenverarbeitung</h2>
@@ -37,15 +32,16 @@ export default function DatenschutzPage() {
 
       <h2>3. Hosting und Server-Logfiles</h2>
       <p>
-        Diese Website wird bei <span className="ph">[Name und Anschrift des Hosting-Anbieters]</span> betrieben. Beim Aufruf der Website
+        Diese Website wird bei der Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, betrieben. Beim Aufruf der Website
         werden durch den Server automatisch Informationen erfasst, die Ihr Browser übermittelt: IP-Adresse, Datum und Uhrzeit des Zugriffs,
         aufgerufene Seite, Referrer-URL, verwendeter Browser und Betriebssystem.
       </p>
       <p>
         Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der technisch fehlerfreien
-        und sicheren Bereitstellung der Website. Die Logfiles werden nach <span className="ph">[Anzahl]</span> Tagen gelöscht, sofern keine
-        längere Aufbewahrung zu Beweiszwecken erforderlich ist. Mit dem Hosting-Anbieter besteht ein Vertrag zur Auftragsverarbeitung gemäß
-        Art. 28 DSGVO.
+        und sicheren Bereitstellung der Website. Die Logfiles werden nach den Speicherfristen des Hosting-Anbieters gelöscht, sofern keine längere
+        Aufbewahrung zu Beweiszwecken erforderlich ist. Mit dem Hosting-Anbieter besteht ein Vertrag zur Auftragsverarbeitung gemäß Art. 28
+        DSGVO. Da der Anbieter seinen Sitz in den USA hat, kann eine Übermittlung in ein Drittland stattfinden; diese erfolgt auf Grundlage
+        der EU-Standardvertragsklauseln.
       </p>
 
       <h2>4. Projektanfrage und Nachunternehmer-Bewerbung</h2>
@@ -60,8 +56,8 @@ export default function DatenschutzPage() {
         </li>
         <li>
           <strong>Übermittlung:</strong> Die Angaben werden verschlüsselt an unseren Server übertragen und von dort per E-Mail an unser
-          Postfach weitergeleitet. Hochgeladene Dateien werden auf dem Webserver nicht dauerhaft gespeichert. E-Mail-Anbieter:{" "}
-          <span className="ph">[Name des E-Mail-Anbieters]</span>.
+          Postfach weitergeleitet. Hochgeladene Dateien werden auf dem Webserver nicht dauerhaft gespeichert. E-Mail-Anbieter: Google Ireland Limited, Gordon House, Barrow Street,
+          Dublin 4, Irland.
         </li>
         <li>
           <strong>Speicherdauer:</strong> Wir löschen Ihre Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine
@@ -103,7 +99,7 @@ export default function DatenschutzPage() {
 
       <h2>8. Aktualität</h2>
       <p>
-        Stand: <span className="ph">[Monat Jahr]</span>. Wir passen diese Datenschutzerklärung an, sobald Änderungen der Website oder der
+        Stand: Dezember 2026. Wir passen diese Datenschutzerklärung an, sobald Änderungen der Website oder der
         Rechtslage dies erforderlich machen.
       </p>
     </LegalPage>
