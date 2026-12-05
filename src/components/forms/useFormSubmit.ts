@@ -52,7 +52,7 @@ export function useFormSubmit(endpoint: string) {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: FieldErrors };
       if (res.ok && data.ok) {
         setStatus("success");
-        setMessage("Vielen Dank. Ihre Nachricht ist bei uns eingegangen – wir melden uns zeitnah bei Ihnen.");
+        setMessage("Vielen Dank. Ihre Nachricht ist bei uns eingegangen, wir melden uns zeitnah bei Ihnen.");
         form.reset();
         setTs(Date.now());
       } else {

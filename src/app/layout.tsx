@@ -4,9 +4,6 @@ import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { Preloader } from "@/components/layout/Preloader";
 
 const siteUrl = SITE_URL;
 
@@ -18,7 +15,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["Generalunternehmer", "Generalunternehmung", "Bauprojektmanagement", "Hochbau", "Gewerbebau", "Sanierung", "Innenausbau", "Baukoordination"],
+  keywords: ["Generalunternehmer", "Generalunternehmung", "Bauprojektmanagement", "Hochbau", "Gewerbebau", "Sanierung", "Innenausbau", "Baukoordination", "Brandschutz"],
   authors: [{ name: site.legalName }],
   alternates: { canonical: "/" },
   openGraph: {
@@ -34,14 +31,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17181a",
+  themeColor: "#121316",
   width: "device-width",
   initialScale: 1,
 };
-
-/* Läuft vor dem ersten Rendern: Lade-Animation nur beim ersten Besuch
-   der Startseite pro Sitzung und nicht bei reduzierter Bewegung. */
-const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('intro-seen')||location.pathname!=='/'||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-skip')}}catch(e){document.documentElement.classList.add('intro-skip')}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
@@ -59,28 +52,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressCountry: "DE",
     },
     areaServed: "DE",
-    knowsAbout: ["Generalunternehmung", "Bauprojektmanagement", "Hochbau", "Gewerbebau", "Sanierung", "Innenausbau"],
+    knowsAbout: ["Generalunternehmung", "Bauprojektmanagement", "Hochbau", "Gewerbebau", "Sanierung", "Innenausbau", "Brandschutz"],
   };
 
   return (
     <html lang="de" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-        <noscript>
-          <style>{`[data-preloader]{display:none!important}`}</style>
-        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
-        <a
-          href="#inhalt"
-          className="label fixed left-4 top-4 z-[200] -translate-y-24 bg-signal px-4 py-3 text-paper transition-transform focus:translate-y-0"
-        >
+        <a href="#inhalt" className="skip">
           Zum Inhalt springen
         </a>
-        <Preloader />
-        <SmoothScroll />
-        <ScrollProgress />
         <Header />
         <main id="inhalt">{children}</main>
         <Footer />

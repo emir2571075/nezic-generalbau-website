@@ -19,7 +19,7 @@ export const services: Service[] = [
   {
     no: "01",
     title: "General\u00ADunternehmung",
-    lead: "Die schlüsselfertige Ausführung Ihres Bauvorhabens aus einer Hand – mit einem Vertrag, einem Ansprechpartner und klarer Gesamtverantwortung.",
+    lead: "Die schlüsselfertige Ausführung Ihres Bauvorhabens aus einer Hand, mit einem Vertrag, einem Ansprechpartner und klarer Gesamtverantwortung.",
     points: ["Schlüsselfertige Ausführung", "Ein Vertragspartner für alle Gewerke", "Verantwortung für Termine, Kosten und Qualität"],
     image: { src: u("1527335988388-b40ee248d80c"), alt: "Stahlskelettbau mit Turmdrehkran" },
   },
@@ -33,7 +33,7 @@ export const services: Service[] = [
   {
     no: "03",
     title: "Hochbau",
-    lead: "Ausführung von Hochbauprojekten vom Rohbau bis zur Fertigstellung – koordiniert, termingerecht und nach den anerkannten Regeln der Technik.",
+    lead: "Ausführung von Hochbauprojekten vom Rohbau bis zur Fertigstellung: koordiniert, termingerecht und nach den anerkannten Regeln der Technik.",
     points: ["Rohbau in Beton und Mauerwerk", "Tragwerk und Gebäudehülle", "Koordination aller Ausbaugewerke"],
     image: { src: u("1535732759880-bbd5c7265e3f"), alt: "Turmdrehkran in Untersicht" },
   },
@@ -47,7 +47,7 @@ export const services: Service[] = [
   {
     no: "05",
     title: "Sanierung und Modernisierung",
-    lead: "Bestandsgebäude technisch, energetisch und funktional auf den aktuellen Stand bringen – auf Wunsch auch im laufenden Betrieb.",
+    lead: "Bestandsgebäude technisch, energetisch und funktional auf den aktuellen Stand bringen, auf Wunsch auch im laufenden Betrieb.",
     points: ["Energetische Sanierung", "Umbau im Bestand", "Bauen im laufenden Betrieb"],
     image: { src: u("1565626424178-c699f6601afd"), alt: "Betonstruktur in Schwarz-Weiß" },
   },
@@ -61,7 +61,7 @@ export const services: Service[] = [
   {
     no: "07",
     title: "Nachunternehmer­management",
-    lead: "Auswahl, Beauftragung und Steuerung qualifizierter Fachunternehmen – mit klaren Leistungsbeschreibungen und verbindlichen Absprachen.",
+    lead: "Auswahl, Beauftragung und Steuerung qualifizierter Fachunternehmen, mit klaren Leistungsbeschreibungen und verbindlichen Absprachen.",
     points: ["Präqualifikation und Auswahl", "Vergabe und Vertragsgestaltung", "Leistungs- und Abrechnungskontrolle"],
     image: { src: u("1662120399978-738d233edbec"), alt: "Handwerker auf einer Baustelle" },
   },
@@ -75,8 +75,15 @@ export const services: Service[] = [
   {
     no: "09",
     title: "Qualitäts- und Termin\u00ADkontrolle",
-    lead: "Laufende Kontrolle von Ausführungsqualität und Terminen – dokumentiert, nachvollziehbar und mit frühzeitigem Gegensteuern.",
+    lead: "Laufende Kontrolle von Ausführungsqualität und Terminen: dokumentiert, nachvollziehbar und mit frühzeitigem Gegensteuern.",
     points: ["Qualitätsprüfung je Bauabschnitt", "Soll-Ist-Terminabgleich", "Mängelmanagement und Dokumentation"],
+    image: { src: u("1621831337122-428c07cda1bf"), alt: "Stahlrahmen vor hellem Himmel" },
+  },
+  {
+    no: "10",
+    title: "Brand\u00ADschutz",
+    lead: "Umsetzung der baulichen Brandschutzmaßnahmen nach dem genehmigten Brandschutzkonzept, abgestimmt mit Fachplanern, Prüfsachverständigen und Behörden.",
+    points: ["Baulicher Brandschutz nach Brandschutzkonzept", "Brandschutztüren, Abschottungen und Brandschutzverkleidungen", "Abstimmung mit Brandschutzplanern und Prüfsachverständigen"],
     image: { src: u("1621831337122-428c07cda1bf"), alt: "Stahlrahmen vor hellem Himmel" },
   },
 ];
@@ -85,7 +92,7 @@ export const process = [
   {
     no: "01",
     title: "Projektanfrage",
-    text: "Sie schildern uns Ihr Vorhaben – über das Anfrageformular, telefonisch oder persönlich. Wir melden uns zeitnah für ein erstes Gespräch.",
+    text: "Sie schildern uns Ihr Vorhaben: über das Anfrageformular, telefonisch oder persönlich. Wir melden uns zeitnah für ein erstes Gespräch.",
   },
   {
     no: "02",
@@ -131,6 +138,7 @@ export const trades = [
   "Metallbau",
   "Tischlerei",
   "Gerüstbau",
+  "Brandschutz",
 ] as const;
 
 export const projectTypes = [
