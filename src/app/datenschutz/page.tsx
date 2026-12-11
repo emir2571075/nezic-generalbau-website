@@ -55,9 +55,10 @@ export default function DatenschutzPage() {
           DSGVO (Ihre Einwilligung, die Sie jederzeit mit Wirkung für die Zukunft widerrufen können).
         </li>
         <li>
-          <strong>Übermittlung:</strong> Die Angaben werden verschlüsselt an unseren Server übertragen und von dort per E-Mail an unser
-          Postfach weitergeleitet. Hochgeladene Dateien werden auf dem Webserver nicht dauerhaft gespeichert. E-Mail-Anbieter: Google Ireland Limited, Gordon House, Barrow Street,
-          Dublin 4, Irland.
+          <strong>Übermittlung:</strong> Die Angaben und Dateien werden verschlüsselt übertragen und über die Formularfunktion unseres
+          Hosting-Anbieters Netlify, Inc. (siehe Abschnitt 3) entgegengenommen und gespeichert. Wir erhalten eine Benachrichtigung per E-Mail.
+          E-Mail-Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir löschen die Anfragen bei Netlify
+          regelmäßig, sobald sie bearbeitet sind.
         </li>
         <li>
           <strong>Speicherdauer:</strong> Wir löschen Ihre Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine
@@ -65,8 +66,9 @@ export default function DatenschutzPage() {
         </li>
         <li>
           <strong>Spam-Schutz:</strong> Zum Schutz vor automatisierten Anfragen nutzen wir unsichtbare Prüfmechanismen (Zeitprüfung,
-          verstecktes Kontrollfeld) und begrenzen die Anzahl der Anfragen je IP-Adresse kurzzeitig im Arbeitsspeicher des Servers. Es werden
-          dafür keine externen Dienste eingesetzt.
+          verstecktes Kontrollfeld). Zusätzlich prüft Netlify eingehende Formulare automatisch auf Spam. Dafür kann der Dienst Akismet der
+          Automattic Inc. (USA) eingesetzt werden, an den die Formularinhalte zur Prüfung übermittelt werden. Rechtsgrundlage ist unser
+          berechtigtes Interesse an der Abwehr von Spam (Art. 6 Abs. 1 lit. f DSGVO).
         </li>
       </ul>
 

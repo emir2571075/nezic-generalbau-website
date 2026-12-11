@@ -17,7 +17,7 @@ const offers = [
 ] as const;
 
 export function Partner() {
-  const { status, message, errors, ts, onSubmit } = useFormSubmit("/api/partner");
+  const { status, message, errors, ts, onSubmit } = useFormSubmit("nachunternehmer", "Neue Nachunternehmer-Bewerbung über die Website");
 
   return (
     <section className="section band" id="partner" aria-labelledby="partner-title">
@@ -65,7 +65,7 @@ export function Partner() {
               <TextField label="Telefonnummer" name="phone" type="tel" required autoComplete="tel" error={errors.phone} maxLength={40} />
               <TextField label="E-Mail" name="email" type="email" required autoComplete="email" error={errors.email} className="field--wide" maxLength={200} />
               <TextAreaField label="Nachricht" name="message" placeholder="Referenzen, Qualifikationen, Kapazitäten …" error={errors.message} maxLength={5000} />
-              <FileField label="Dokumente" name="files" hint="Zum Beispiel Referenzliste oder Zertifikate. PDF, JPG oder PNG, höchstens 3 Dateien." error={errors.files} />
+              <FileField label="Dokumente" name="files" hint="Zum Beispiel Referenzliste oder Zertifikate. PDF, JPG oder PNG, eine Datei bis 8 MB." error={errors.files} />
               <ConsentField error={errors.privacy} />
               <div className="form__actions">
                 <Button type="submit" disabled={status === "sending"}>

@@ -19,7 +19,7 @@ function Fact({ label, value, href }: { label: string; value: string; href?: str
 }
 
 export function Contact() {
-  const { status, message, errors, ts, onSubmit } = useFormSubmit("/api/anfrage");
+  const { status, message, errors, ts, onSubmit } = useFormSubmit("projektanfrage", "Neue Projektanfrage über die Website");
 
   return (
     <section className="section" id="kontakt" aria-labelledby="contact-title">

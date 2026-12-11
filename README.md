@@ -30,8 +30,7 @@ Fast alles wird an **einer einzigen Stelle** geändert: in der Datei `src/conten
 
 | Funktion | Was wird benötigt | Ohne Zugangsdaten |
 |---|---|---|
-| **Projektanfrage-Formular** | SMTP-Zugang eines E-Mail-Postfachs | Formular zeigt: „Versand noch nicht eingerichtet" |
-| **Nachunternehmer-Formular** | SMTP-Zugang (derselbe) | wie oben |
+| **Formulare** (Projektanfrage, Nachunternehmer) | nichts – laufen über **Netlify Forms** | Anfragen erscheinen im Netlify-Dashboard unter „Forms“; E-Mail-Benachrichtigung dort unter „Notifications“ einschalten |
 | **Hosting / eigene Domain** | Server oder Hosting-Konto + Domain | Website ist nur lokal sichtbar |
 
 Die SMTP-Daten (Server, Benutzername, Passwort) bekommen Sie von Ihrem E-Mail-Anbieter (z. B. IONOS, Strato, Microsoft 365, Google Workspace). Sie werden in eine Datei `.env.local` eingetragen – eine Vorlage liegt bei: `.env.example`.

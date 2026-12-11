@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Formulare</title>
+  </head>
+  <body>
+    <!--
+      Unsichtbare Formular-Vorlagen für Netlify Forms.
+      Netlify erkennt die Formulare beim Veröffentlichen anhand dieser Datei.
+      Die Feldnamen müssen genau zu den Formularen auf der Website passen.
+    -->
+    <form name="projektanfrage" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="projektanfrage" />
+      <input type="hidden" name="subject" />
+      <input name="website" />
+      <input name="_ts" />
+      <input name="name" />
+      <input name="company" />
+      <input name="email" type="email" />
+      <input name="phone" />
+      <select name="projectType"><option value="">-</option></select>
+      <input name="location" />
+      <select name="volume"><option value="">-</option></select>
+      <input name="start" />
+      <textarea name="description"></textarea>
+      <input name="files" type="file" />
+      <input name="privacy" type="checkbox" />
+    </form>
+
+    <form name="nachunternehmer" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="nachunternehmer" />
+      <input type="hidden" name="subject" />
+      <input name="website" />
+      <input name="_ts" />
+      <input name="company" />
+      <input name="contact" />
+      <input name="trade" />
+      <input name="area" />
+      <select name="employees"><option value="">-</option></select>
+      <input name="phone" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+      <input name="files" type="file" />
+      <input name="privacy" type="checkbox" />
+    </form>
+  </body>
+</html>

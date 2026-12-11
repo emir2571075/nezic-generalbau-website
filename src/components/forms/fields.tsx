@@ -94,12 +94,12 @@ export function FileField({ label, name = "files", error, hint }: Omit<Base, "re
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const list = Array.from(e.target.files ?? []);
     let err: string | undefined;
-    if (list.length > FILE_RULES.maxFiles) err = `Bitte höchstens ${FILE_RULES.maxFiles} Dateien auswählen.`;
+    if (list.length > FILE_RULES.maxFiles) err = FILE_RULES.maxFiles === 1 ? "Bitte nur eine Datei auswählen." : `Bitte höchstens ${FILE_RULES.maxFiles} Dateien auswählen.`;
     const bad = list.find((f) => !FILE_RULES.extensions.some((x) => f.name.toLowerCase().endsWith(x)));
     if (bad) err = `„${bad.name}" hat kein erlaubtes Format.`;
     const big = list.find((f) => f.size > FILE_RULES.maxFileSize);
-    if (big) err = `„${big.name}" ist größer als 10 MB.`;
-    if (list.reduce((s, f) => s + f.size, 0) > FILE_RULES.maxTotalSize) err = "Die Dateien sind zusammen größer als 20 MB.";
+    if (big) err = `„${big.name}" ist größer als 8 MB.`;
+    if (list.reduce((s, f) => s + f.size, 0) > FILE_RULES.maxTotalSize) err = "Die Dateien sind zusammen größer als 8 MB.";
     setLocalError(err);
     if (err) {
       e.target.value = "";
@@ -125,12 +125,12 @@ export function FileField({ label, name = "files", error, hint }: Omit<Base, "re
       </span>
       <label htmlFor={id} className="file">
         <span className="file__btn">Dateien auswählen</span>
-        <span className="field__help">{hint ?? "PDF, JPG, PNG oder DWG, höchstens 3 Dateien zu je 10 MB."}</span>
+        <span className="field__help">{hint ?? "PDF, JPG, PNG oder DWG, eine Datei bis 8 MB. Größere Pläne gern per E-Mail."}</span>
         <input
           id={id}
           name={name}
           type="file"
-          multiple
+          multiple={FILE_RULES.maxFiles > 1}
           accept={FILE_RULES.accept}
           onChange={onChange}
           className="sr-only"

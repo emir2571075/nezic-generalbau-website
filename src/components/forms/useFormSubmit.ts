@@ -5,11 +5,16 @@ import type { FieldErrors } from "@/lib/validation";
 
 type Status = "idle" | "sending" | "success" | "error";
 
+/** Statische Formular-Vorlage für Netlify Forms (public/__forms.html) */
+const NETLIFY_FORMS_PATH = "/__forms.html";
+
 /**
- * Sendet ein Formular per fetch an die API-Route und verwaltet Status & Fehler.
+ * Sendet ein Formular an Netlify Forms und verwaltet Status & Fehler.
+ * Netlify speichert die Anfrage und schickt eine Benachrichtigung per E-Mail
+ * (Einstellung im Netlify-Dashboard unter „Forms“ → „Notifications“).
  * Im Vorschau-Modus (NEXT_PUBLIC_PREVIEW=1) wird nichts versendet.
  */
-export function useFormSubmit(endpoint: string) {
+export function useFormSubmit(formName: string, subject: string) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string>("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -47,18 +52,35 @@ export function useFormSubmit(endpoint: string) {
       return;
     }
 
+    const success = () => {
+      setStatus("success");
+      setMessage("Vielen Dank. Ihre Nachricht ist bei uns eingegangen, wir melden uns zeitnah bei Ihnen.");
+      form.reset();
+      setTs(Date.now());
+    };
+
+    // Zeitfalle: Bots schicken Formulare in unter 3 Sekunden ab – still „erfolgreich“ beenden
+    if (ts && Date.now() - ts < 3000) {
+      success();
+      return;
+    }
+
+    const data = new FormData(form);
+    data.set("form-name", formName);
+    data.set("subject", subject);
+
     try {
-      const res = await fetch(endpoint, { method: "POST", body: new FormData(form) });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: FieldErrors };
-      if (res.ok && data.ok) {
-        setStatus("success");
-        setMessage("Vielen Dank. Ihre Nachricht ist bei uns eingegangen, wir melden uns zeitnah bei Ihnen.");
-        form.reset();
-        setTs(Date.now());
+      // Kein Content-Type setzen: der Browser schickt multipart/form-data (nötig für Datei-Uploads)
+      const res = await fetch(NETLIFY_FORMS_PATH, { method: "POST", body: data });
+      if (res.ok) {
+        success();
       } else {
         setStatus("error");
-        setErrors(data.errors ?? {});
-        setMessage(data.message ?? "Beim Senden ist ein Fehler aufgetreten.");
+        setMessage(
+          res.status === 413
+            ? "Die Datei ist zu groß. Bitte höchstens 8 MB anhängen oder die Unterlagen per E-Mail schicken."
+            : "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch."
+        );
       }
     } catch {
       setStatus("error");

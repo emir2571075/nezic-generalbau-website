@@ -59,9 +59,10 @@ export function flattenErrors(error: z.ZodError): FieldErrors {
 
 /** Datei-Regeln – gemeinsam für Client und Server */
 export const FILE_RULES = {
-  maxFiles: 3,
-  maxFileSize: 10 * 1024 * 1024, // 10 MB je Datei
-  maxTotalSize: 20 * 1024 * 1024, // 20 MB gesamt
+  // Netlify Forms: eine Datei pro Feld, Anfrage insgesamt höchstens 8 MB
+  maxFiles: 1,
+  maxFileSize: 8 * 1024 * 1024,
+  maxTotalSize: 8 * 1024 * 1024,
   extensions: [".pdf", ".jpg", ".jpeg", ".png", ".dwg"],
   accept: ".pdf,.jpg,.jpeg,.png,.dwg,application/pdf,image/jpeg,image/png",
 } as const;
