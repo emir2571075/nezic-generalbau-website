@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { site } from "@/content/site";
 
 const trades = ["Rohbau", "Stahlbau", "Fassade", "Haustechnik", "Elektro", "Ausbau"];
 
@@ -29,7 +30,7 @@ export function Hero() {
             <span>1 Vertrag</span>
           </div>
           <div className="scheme__box scheme__gu">
-            <b>Nezic Generalbau</b>
+            <b>{site.name.replace("Generalbauunternehmen", "General\u00ADbau\u00ADunternehmen")}</b>
             <span>Generalunternehmer, Koordination</span>
           </div>
           <div className="scheme__fan" aria-hidden>

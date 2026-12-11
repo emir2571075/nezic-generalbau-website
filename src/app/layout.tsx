@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AnchorLinks } from "@/components/layout/AnchorLinks";
 
 const siteUrl = SITE_URL;
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#inhalt" className="skip">
           Zum Inhalt springen
         </a>
+        <AnchorLinks />
         <Header />
         <main id="inhalt">{children}</main>
         <Footer />
